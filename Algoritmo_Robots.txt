@@ -1,0 +1,57 @@
+Definir ModeloR1, ModeloR2, CategoríaR1, CategoríaR2 Cadena
+
+Definir EnergíaR1, EnergíaR2, FuerzaR1, FuerzaR2, VelocidadR1, VelocidadR2 Entero
+
+Definir IniciativaR1, IniciativaR2, DañoR1, DañoR2 Real
+
+ModeloR1 <- "ironclad X"
+CategoriaR1 <- "pesado"
+EnergíaR1 <- 120
+FuerzaR1 <- 85
+VelocidadR1 <- 4,2
+
+ModeloR2 <- "Swiftbot Z"
+CategoriaR2 <- "Ligero"
+EnergíaR2 <- 90
+FuerzaR2 <- 60
+VelocidadR2 <- 7,8
+
+IniciativaR1 <- trunc((FuerzaR1 x VelocidadR1)/10)
+IniciativaR2 <- trunc((FuerzaR2 x VelocidadR2)/10)
+
+Si IniciativaR1 > IniciativaR2 Entonces
+    ModeloR1 ataca primero
+SiNo
+    Si IniciativaR2 > IniciativaR1 Entonces
+        ModeloR2 ataca primero
+    FinSi
+FinSi
+
+DañoR1 <- trunc(FuerzaR1 x 0,75)
+DañoR2 <- trunc(FuerzaR2 x 0,75)
+
+Si CategoriaR2 = "ligero" Entonces
+    DañoR1 <- DañoR1 x 0,8
+FinSi
+
+Si CategoriaR1 = "pesado" Entonces
+    DañoR2 <- DañoR1 x 0,8
+FinSi
+
+EnergíaR1 <- EnergíaR1 - DañoR1
+EnergíaR2 <- EnergíaR2 - DañoR2
+
+Escribir "Energía final R1:", EnergíaR1
+Escribir "Energía final R2:", EnergíaR2
+
+Si EnergíaR1 > EnergíaR2 Entonces
+    Escribir "Gana R1"
+SiNo
+    Si EnergíaR2 > EnergíaR1 Entonces
+        Escribir "Gana R2"
+    SiNo
+        Escribir "Empate"
+    FinSi
+FinSi
+
+Fin del Algoritmo
